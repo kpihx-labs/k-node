@@ -4,11 +4,19 @@
 
 ## Purged 2026-08-14
 
-| Package | Version | Binaries | Purpose | Reason |
-|---------|---------|----------|---------|--------|
-| `@openai/codex` | 0.144.6 | `codex` | Codex CLI — sandboxed agent runtime | Purged — agent CLI purge |
-| `@github/copilot` | 1.0.73 | `copilot` | GitHub Copilot CLI | Purged — agent CLI purge |
-| `@google/gemini-cli` | 0.51.0 | `gemini` | Gemini CLI — Google agent runtime | Purged — agent CLI purge |
-| `whats-mcp` | 0.2.0 | `whats-mcp`, `whats-admin` | WhatsApp MCP (linked: `~/Work/AI/MCPs/whats_mcp`) | Purged — use `whats-proxy` (real CLI) |
+| Package | Binaries | Purpose | Reason |
+|---------|----------|---------|--------|
+| `@openai/codex` | `codex` | Codex CLI — sandboxed agent runtime | Purged — agent CLI purge |
+| `@github/copilot` | `copilot` | GitHub Copilot CLI | Purged — agent CLI purge |
+| `@google/gemini-cli` | `gemini` | Gemini CLI — Google agent runtime | Purged — agent CLI purge |
+| `whats-mcp` | `whats-mcp`, `whats-admin` | WhatsApp MCP (linked: `~/Work/AI/MCPs/whats_mcp`) | Purged — use `whats-proxy` (real CLI) |
+
+## No longer installed (observed 2026-12-02)
+
+| Package | Binaries | Note |
+|---------|----------|------|
+| `cline` | `cline` | Listed in older SKILL.md inventory; absent from `npm list -g` |
+| `@agent360/browser-mcp` | `browser-mcp` | Browser automation MCP removed — use `k-browser` (browser-proxy) |
+| `chrome-agent-mcp` | `chrome-agent-mcp` | Chrome DevTools MCP removed — use `k-browser` (browser-proxy) |
 
 > Related: `k-uv/references/purged.md` (uv tool purges) · `k-code` (purged Zed/AGY references).

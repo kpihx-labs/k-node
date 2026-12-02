@@ -40,17 +40,17 @@ metadata:
 
 ---
 
-## Runtimes — Version & Configuration
+## Runtimes — Configuration
 
-| Runtime | Binary | Version | Active via | Install method |
-|---------|--------|---------|-----------|----------------|
-| **Node.js** | fnm multishell → v24.18.0 | `24.18.0` | fnm (`.kshrc` eval) | `fnm install 24` |
-| **npm** | fnm multishell → v24.18.0 | `10.9.4` | bundled with fnm's Node | `fnm install 24` (bundled) |
-| **Bun** | `~/.bun/bin/bun` | `1.3.11` | direct PATH | `curl -fsSL https://bun.sh/install \| bash` |
-| **fnm** | `~/.local/share/fnm/fnm` | latest | direct PATH | `curl -fsSL https://fnm.vercel.app/install` |
-| **pnpm** | `~/.npm-global/bin/pnpm` | `10.32.1` | npm global | `npm install -g pnpm` |
+| Runtime | Binary | Active via | Install method |
+|---------|--------|-----------|----------------|
+| **Node.js** | fnm multishell | fnm (`.kshrc` eval) | `fnm install 24` |
+| **npm** | fnm multishell (bundled) | bundled with fnm's Node | `fnm install 24` (bundled) |
+| **Bun** | `~/.bun/bin/bun` | direct PATH | `curl -fsSL https://bun.sh/install \| bash` |
+| **fnm** | `~/.local/share/fnm/fnm` | direct PATH | `curl -fsSL https://fnm.vercel.app/install` |
+| **pnpm** | `~/.npm-global/bin/pnpm` | npm global | `npm install -g pnpm` |
 
-Legacy nvm paths still on disk but NOT in PATH: `~/.nvm/versions/node/v22.22.1/` (v22.22.1) and `~/.nvm/versions/node/v24.18.0/` (v24.18.0).
+Legacy nvm installs remain on disk under `~/.nvm/versions/node/` but are NOT in PATH.
 
 ### npm prefix
 
@@ -67,24 +67,15 @@ The `.npmrc` prefix is read by **every** npm invocation — shell, subprocess, s
 
 ---
 
-## Node Versions
+## Installed Node Runtimes
 
 ### fnm (ACTIVE — via `.kshrc`)
 
-| Version | Path | Default |
-|---------|------|---------|
-| **v24.18.0** | `~/.local/share/fnm/node-versions/v24.18.0/` | ✅ via `fnm default 24` |
-
-fnm est sourcé dans `.kshrc` avec `--use-on-cd`. Le multishell gère dynamiquement `node`, `npm`, `npx` en PATH.
+fnm est sourcé dans `.kshrc` avec `--use-on-cd`. Le multishell gère dynamiquement `node`, `npm`, `npx` en PATH. Le runtime par défaut est choisi avec `fnm default <major>` ; les installations sont sous `~/.local/share/fnm/node-versions/`.
 
 ### nvm (LEGACY — installé mais PAS sourcé)
 
-| Version | Path | Status |
-|---------|------|--------|
-| **v22.22.1** | `~/.nvm/versions/node/v22.22.1/` | Sur disque, PLUS dans PATH |
-| **v24.18.0** | `~/.nvm/versions/node/v24.18.0/` | Sur disque, PLUS dans PATH |
-
-nvm n'est plus sourcé dans `.kshrc` (remplacé par fnm). Les binaires existent encore sur disque mais ne sont pas en PATH — ils ne gênent pas.
+nvm n'est plus sourcé dans `.kshrc` (remplacé par fnm). Les binaires existent encore sur disque sous `~/.nvm/versions/node/` mais ne sont pas en PATH — ils ne gênent pas.
 
 ### Cleanup restant
 
@@ -99,42 +90,41 @@ All installed in `~/.npm-global/lib/node_modules/`. Binaires in `~/.npm-global/b
 
 ### Agent Runtimes
 
-| Package | Version | Binaries | Purpose |
-|---------|---------|----------|---------|
-| `cline` | `3.0.46` | `cline` | Cline CLI — VS Code agent headless |
+*None installed as npm globals — OpenCode and Hermes use their own install paths.*
 
 ### MCP Servers
 
-| Package | Version | Binaries | Purpose |
-|---------|---------|----------|---------|
-| `@agent360/browser-mcp` | `1.21.0` | `browser-mcp` | Browser automation MCP |
-| `chrome-agent-mcp` | `1.0.0` | `chrome-agent-mcp` | Chrome DevTools MCP |
-| `@playwright/mcp` | `0.0.75` | `playwright-mcp` | Playwright MCP server |
+| Package | Binaries | Purpose |
+|---------|----------|---------|
+| `@playwright/mcp` | `playwright-mcp` | Playwright MCP server |
 
+> Browser/Chrome MCP servers were removed — browser automation goes through `k-browser` (browser-proxy).
 > **Purged tools** (`@openai/codex`, `@github/copilot`, `@google/gemini-cli`, `whats-mcp`): see `references/purged.md` (kept for the record, never deleted).
 
 ### Cloud & Productivity
 
-| Package | Version | Binaries | Purpose |
-|---------|---------|----------|---------|
-| `@googleworkspace/cli` | `0.22.5` | `gws` | Google Workspace CLI |
-| `@pnp/cli-microsoft365` | `11.7.0` | `m365`, `m365_chili`, `m365_comp`, `microsoft365` | Microsoft 365 CLI |
-| `@tobilu/qmd` | `2.5.3` | `qmd` | BM25+vector hybrid search |
+| Package | Binaries | Purpose |
+|---------|----------|---------|
+| `@googleworkspace/cli` | `gws` | Google Workspace CLI |
+| `@pnp/cli-microsoft365` | `m365`, `m365_chili`, `m365_comp`, `microsoft365` | Microsoft 365 CLI |
+| `@tobilu/qmd` | `qmd` | BM25+vector hybrid search |
 
 ### Tools
 
-| Package | Version | Binaries | Purpose |
-|---------|---------|----------|---------|
-| `pnpm` | `10.32.1` | `pnpm`, `pnpx` | Package manager (alternative) |
-| `fd-find` | `1.2.0` | `fd` | Rust-based file search |
+| Package | Binaries | Purpose |
+|---------|----------|---------|
+| `pnpm` | `pnpm`, `pnpx` | Package manager (alternative) |
+| `fd-find` | `fd` | Rust-based file search |
+| `@elevenlabs/cli` | `elevenlabs` | ElevenLabs TTS CLI |
+| `vercel` | `vercel`, `vc` | Vercel deployment CLI |
 
 ### Linting
 
-| Package | Version | Binaries | Purpose |
-|---------|---------|----------|---------|
-| `oxlint` | `0.16.1` | `oxlint`, `oxc_cli` | Rust-based JS/TS linter — used by `make check-js` |
+| Package | Binaries | Purpose |
+|---------|----------|---------|
+| `oxlint` | `oxlint` | Rust-based JS/TS linter — used by `make check-js` |
 
-**Total: 14 packages, 22 binaires**
+**Total: 9 packages, 14 binaires**
 
 ---
 
@@ -152,15 +142,15 @@ Bun is used as a **project-level runtime** for KpihX-owned projects, not for glo
 
 ### `.nvmrc` / `.node-version` files
 
-Aucun fichier `.nvmrc` ou `.node-version` trouvé dans `KpihX-Labs`. Tous les projets utilisent la version Node par défaut (fnm v24.18.0 / nvm v22.22.1).
+Aucun fichier `.nvmrc` ou `.node-version` trouvé dans `KpihX-Labs`. Tous les projets utilisent le runtime Node par défaut géré par fnm.
 
 ### Projects using Node/TS (package.json)
 
 | Project | Runtime | TypeScript | Key deps |
 |---------|---------|-----------|----------|
-| `O/surface` | Bun + Vite | ✅ `~5.8.0` | Playwright, Vite |
-| `𝛱/live/web` | Bun + Vite | ✅ `~5.8.0` | Vite |
-| `Fluid/whats_proxy` | Bun | ✅ `^6.0.3` | Baileys, Fastify, Pino |
+| `O/surface` | Bun + Vite | ✅ | Playwright, Vite |
+| `𝛱/live/web` | Bun + Vite | ✅ | Vite |
+| `Fluid/whats_proxy` | Bun | ✅ | Baileys, Fastify, Pino |
 | `.opencode/plugin` | Node | ❌ | `@opencode-ai/plugin` |
 
 ---
@@ -170,7 +160,7 @@ Aucun fichier `.nvmrc` ou `.node-version` trouvé dans `KpihX-Labs`. Tous les pr
 ### Node version management (fnm)
 
 ```bash
-fnm install 24            # install latest v24.x
+fnm install 24            # install latest 24.x
 fnm default 24            # set default for new shells
 fnm use 24                # switch current shell
 fnm current               # show active version
@@ -191,7 +181,7 @@ npm update -g <pkg>       # update a global tool
 ### Bun
 
 ```bash
-bun --version             # 1.3.11
+bun --version
 bun install               # install deps from package.json
 bun add <pkg>             # add dependency
 bun add -d <pkg>          # add dev dependency
@@ -206,11 +196,11 @@ bunx <pkg>                # execute without install (like npx)
 ### Health checks
 
 ```bash
-# Versions
-node --version            # v22.22.1
-npm --version             # 10.9.4
-bun --version             # 1.3.11
-fnm current               # v24.18.0
+# Runtime checks
+node --version
+npm --version
+bun --version
+fnm current
 
 # npm prefix (should be user-owned, not system)
 npm config get prefix     # ~/.npm-global
@@ -232,9 +222,9 @@ du -sh ~/.bun             # bun
 
 ## References
 
-- `Work/techskills/fnm.md` — fnm setup, shell config, `--use-on-cd`, known issues
-- `Work/techskills/npm-prefix.md` — npm prefix, EACCES trap, `.npmrc` vs env var
-- `Work/techskills/bun.md` — Bun as sovereign JS runtime, comparison table, Docker
+- `$HOME/Labs/Explore/techskills/dev/fnm.md` — fnm setup, shell config, `--use-on-cd`, known issues
+- `$HOME/Labs/Explore/techskills/dev/npm-prefix.md` — npm prefix, EACCES trap, `.npmrc` vs env var
+- `$HOME/Labs/Explore/techskills/dev/bun.md` — Bun as sovereign JS runtime, comparison table, Docker
 
 ## Insights Discipline (mandatory)
 
