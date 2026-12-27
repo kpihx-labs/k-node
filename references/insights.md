@@ -12,3 +12,7 @@
 - `whats-mcp` était linked vers `~/Work/AI/MCPs/whats_mcp` en dev mode — purgé le 2026-08-14, remplacé par `whats-proxy`.
 - Bun est le choix souverain pour les projets KpihX ; npm global pour les CLIs tiers.
 - PATH resolution: `~/.bun/bin` → `~/.npm-global/bin` → fnm multishell.
+
+## 2026-12-27
+
+- **`@openai/codex` reinstalled via `npm install -g @openai/codex`** in an interactive `zsh` tmux pane (`labs-7:0.0`, %37): `added 2 packages in 12s`, lands in `~/.npm-global` through the active `.npmrc prefix=` — no sudo, no rc edit, no PATH change. `apt install codex` fails (`No apt package "codex", but there is a snap with that name`), so always use npm global for this third-party CLI. Reinstating a purged CLI does not require reverting `k-clis/references/purged.md` (historical archive, GRAVÉ).
