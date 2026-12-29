@@ -149,9 +149,11 @@ Aucun fichier `.nvmrc` ou `.node-version` trouvé dans `KpihX-Labs`. Tous les pr
 | Project | Runtime | TypeScript | Key deps |
 |---------|---------|-----------|----------|
 | `O/surface` | Bun + Vite | ✅ | Playwright, Vite |
-| `𝛱/live/web` | Bun + Vite | ✅ | Vite |
+| `𝛱/live/web` (retired 2026-12-29) | Bun + Vite | ✅ | Vite |
 | `Fluid/whats_proxy` | Bun | ✅ | Baileys, Fastify, Pino |
 | `.opencode/plugin` | Node | ❌ | `@opencode-ai/plugin` |
+
+> `𝛱/live/web` retired and purged 2026-12-29; durable visual clock findings synthesized into `$HOME/Labs/Explore/π/vision/`.
 
 ---
 
