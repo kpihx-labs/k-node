@@ -142,7 +142,7 @@ Bun is used as a **project-level runtime** for KpihX-owned projects, not for glo
 
 ### `.nvmrc` / `.node-version` files
 
-Aucun fichier `.nvmrc` ou `.node-version` trouvé dans `KpihX-Labs`. Tous les projets utilisent le runtime Node par défaut géré par fnm.
+Aucun fichier `.nvmrc` ou `.node-version` trouvé dans `<workspace>`. Tous les projets utilisent le runtime Node par défaut géré par fnm.
 
 ### Projects using Node/TS (package.json)
 
@@ -153,7 +153,7 @@ Aucun fichier `.nvmrc` ou `.node-version` trouvé dans `KpihX-Labs`. Tous les pr
 | `Fluid/whats_proxy` | Bun | ✅ | Baileys, Fastify, Pino |
 | `.opencode/plugin` | Node | ❌ | `@opencode-ai/plugin` |
 
-> `𝛱/live/web` retired and purged 2026-12-29; durable visual clock findings synthesized into `$HOME/Labs/Explore/π/vision/`.
+> `𝛱/live/web` retired and purged 2026-12-29; durable visual clock findings synthesized into `$HOME/Labs/<workspace>/vision/`.
 
 ---
 
@@ -224,9 +224,9 @@ du -sh ~/.bun             # bun
 
 ## References
 
-- `$HOME/Labs/Explore/techskills/dev/fnm.md` — fnm setup, shell config, `--use-on-cd`, known issues
-- `$HOME/Labs/Explore/techskills/dev/npm-prefix.md` — npm prefix, EACCES trap, `.npmrc` vs env var
-- `$HOME/Labs/Explore/techskills/dev/bun.md` — Bun as sovereign JS runtime, comparison table, Docker
+- `$HOME/Labs/<workspace>/dev/fnm.md` — fnm setup, shell config, `--use-on-cd`, known issues
+- `$HOME/Labs/<workspace>/dev/npm-prefix.md` — npm prefix, EACCES trap, `.npmrc` vs env var
+- `$HOME/Labs/<workspace>/dev/bun.md` — Bun as sovereign JS runtime, comparison table, Docker
 
 ## Insights Discipline (mandatory)
 

@@ -9,7 +9,7 @@
 | `@openai/codex` | `codex` | Codex CLI — sandboxed agent runtime | Purged — agent CLI purge |
 | `@github/copilot` | `copilot` | GitHub Copilot CLI | Purged — agent CLI purge |
 | `@google/gemini-cli` | `gemini` | Gemini CLI — Google agent runtime | Purged — agent CLI purge |
-| `whats-mcp` | `whats-mcp`, `whats-admin` | WhatsApp MCP (linked: `~/Work/AI/MCPs/whats_mcp`) | Purged — use `whats-proxy` (real CLI) |
+| `whats-mcp` | `whats-mcp`, `whats-admin` | WhatsApp MCP (linked: `~/Work/<area>/whats_mcp`) | Purged — use `whats-proxy` (real CLI) |
 
 ## No longer installed (observed 2026-12-02)
 
